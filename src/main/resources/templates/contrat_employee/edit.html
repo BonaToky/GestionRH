@@ -5,9 +5,15 @@
 <h2>Edit contrat_employee</h2>
 <form th:action='@{/contrat_employee/update}' th:object='${contrat_employee}' method='post'>
 id: <input type='text' th:field='*{id}'/><br/>
-employee_id: <select th:field='*{employee_id}'>
-<option th:each='item : ${employees}' th:value='${item.id}' th:text='${item.username}' th:selected='${item.id} == ${contrat_employee.employee_id.id}'></option>
-</select><br/>
+    employee: <select th:field='*{employee.id}'>
+        <option value="">Sélectionner un employé</option>
+        <!-- Version TRÈS SIMPLE sans concaténation -->
+        <option th:each='item : ${employees}' 
+                th:value='${item.id}' 
+                th:text='${item.username}'>
+        </option>
+    </select><br/>
+
 date_debut: <input type='text' th:field='*{date_debut}'/><br/>
 date_fin: <input type='text' th:field='*{date_fin}'/><br/>
 renouvellement_auto: <input type='text' th:field='*{renouvellement_auto}'/><br/>
